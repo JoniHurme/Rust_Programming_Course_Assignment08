@@ -12,6 +12,8 @@ pub trait Weapon {
 
     fn hull_damage(&self) -> u32;
     fn shield_damage(&self) -> u32;
+
+    fn reload(&mut self) -> u32;
 }
 
 pub struct Damage {
