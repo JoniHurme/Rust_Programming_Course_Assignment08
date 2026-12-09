@@ -1,6 +1,6 @@
 use crate::combat::attack;
 use crate::input::{choose_action, Action};
-use crate::ship::{create_enemy_ship, EnemyKind};
+use crate::ship::{create_enemy_ship, EnemyKind, Ship};
 use crate::state::GameState;
 
 pub fn gaming(state: &mut GameState) {
@@ -14,11 +14,13 @@ pub fn gaming(state: &mut GameState) {
     // Start the game loop.
     loop {
 
-        // Check if a ship is to be destroyed.
-        if state.enemy.as_mut().unwrap().hull_health == 0 {
-            let Some(destruction) = state.enemy.take() else { todo!() };
-            println!("Ship destoyed");
-        }
+        // First check if an enemy exists. Then check if a ship is to be destroyed.
+        if state.enemy_exists() {
+            if !state.enemy_destruction() {
+                let Some(destruction) = state.enemy.take()
+                else {
+                    todo!() 
+                };}}
 
 
         println!("Your next move:\n\
@@ -31,8 +33,12 @@ pub fn gaming(state: &mut GameState) {
         let action = choose_action();
 
         match action {
-            Action::Attack => {attack(&mut state.player, &mut state.enemy.as_mut().unwrap())},
-            // println!("attaack!"),
+            Action::Attack => {
+                if state.enemy_exists() == true {
+                    attack(&mut state.player, &mut state.enemy.as_mut().unwrap())}
+                else {
+                    println!("No enemies remain.")
+                }},
             Action::Move => { println!("ToDo"); todo!()}
             Action::MoveToSec => {println!("ToDo"); todo!()}
             Action::Save => {println!("ToDo"); todo!()}
