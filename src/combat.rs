@@ -8,8 +8,10 @@ pub fn attack(attacker: &mut Ship, defender: &mut Ship) {
     match weapon.fire() {
         Some(damage) => {
 
-            defender.hull_health = defender.hull_health - damage.hull_damage;
-            defender.shields = defender.shields - damage.shield_damage;
+            defender.take_damage(&damage);
+
+            println!("{} has {} hull and {} shields left", defender.name, defender.hull_health, defender.shields)
+
 
         }
         None => {
@@ -17,5 +19,19 @@ pub fn attack(attacker: &mut Ship, defender: &mut Ship) {
             return;
         }
     }
+
+}
+
+pub fn select_weapon() {
+
+
+    todo!()
+}
+
+pub fn targeting(target: &mut Ship) {
+
+    // println!("Select target:");
+    todo!()
+
 
 }
