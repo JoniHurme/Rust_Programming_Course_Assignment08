@@ -1,4 +1,6 @@
-use crate::weapons::{MachineGun, PlasmaCannon, Weapon};
+use crate::weapons::PlasmaCannon::PlasmaCannon;
+use crate::weapons::MachineGun::MachineGun;
+use crate::weapons::{Damage, Weapon};
 
 pub struct Ship {
     // Will add a level or a type of the ship as well,
@@ -17,6 +19,17 @@ pub struct Ship {
 }
 
 impl Ship {
+
+    pub fn take_damage(&mut self, damage: &Damage) {
+
+        if self.shields > 0 {
+            self.shields = self.shields.saturating_sub(damage.shield_damage)
+        } else {
+            self.hull_health = self.hull_health.saturating_sub(damage.hull_damage)
+        }
+
+    }
+
     pub fn new(name: &str, hull_health: u32, shields: u32 , weapons: Vec<Box<dyn Weapon>>) -> Ship {
         Self {
             name: name.to_string(),
@@ -30,13 +43,14 @@ impl Ship {
     // Function to create an enemy of the type Patrol
     pub fn enemy_patrol() -> Self {
         Self::new(
-            "Enemy1",
+            "Enemy Patrol",
             150, 50,
             vec![
                 Box::new(MachineGun{
-                    ammo: 50,
+                    reserves: 5000,
+                    ammo: 100,
                     hull_damage: 50,
-                    shield_damage: 25
+                    shield_damage: 25,
                 }),
                 Box::new(
                     PlasmaCannon{
@@ -70,9 +84,7 @@ impl Ship {
 pub enum EnemyKind {
     Patrol,
     HeavyPatrol,
-
 }
-
 
 // function to spawn enemy ships.
 pub fn create_enemy_ship(kind: EnemyKind) -> Ship {
