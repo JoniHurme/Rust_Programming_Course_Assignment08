@@ -1,6 +1,10 @@
 use ship::{EnemyKind};
 use crate::combat::{attack, };
+use crate::Game::gaming;
+use crate::input::name_ship;
+use crate::player::create_player;
 use crate::ship::{create_enemy_ship};
+use crate::state::GameState;
 use crate::weapons::{Weapon};
 
 mod ship;
@@ -9,6 +13,9 @@ mod weapons;
 mod player;
 mod sectors;
 mod combat;
+mod input;
+mod Game;
+mod state;
 
 fn main() {
 
@@ -16,32 +23,15 @@ fn main() {
     println!("WELCOME TO SOLAR COMMANDER");
 
 
+    
+    let player_ship = create_player();
+    
+    
+    println!("Your ship name: {}", player_ship.name);
 
+    let mut state = GameState::new(player_ship);
 
-    let mut ship2 = create_enemy_ship(EnemyKind::Patrol);
-    // println!("{}", ship2.name);
-    let mut ship3 = create_enemy_ship(EnemyKind::HeavyPatrol);
-    // print!("{}", ship3.hull_health);
-
-
-    if let Some(a) = ship2.weapons.get_mut(0) {
-        println!("{} ammo left", a.ammo_count());
-    }
-
-
-
-    println!("{} {}", ship3.hull_health, ship3.shields);
-
-
-
-    attack(&mut ship2, &mut ship3);
-
-
-    println!("{} {}", ship3.hull_health, ship3.shields);
-
-    if let Some(a) = &ship2.weapons.get(0) {
-        println!("{} ammo left", a.ammo_count())
-    }
+    gaming(&mut state);
 
 
 }
