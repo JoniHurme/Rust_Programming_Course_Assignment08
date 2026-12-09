@@ -14,14 +14,6 @@ pub fn gaming(state: &mut GameState) {
     // Start the game loop.
     loop {
 
-        // First check if an enemy exists. Then check if a ship is to be destroyed.
-        if state.enemy_exists() {
-            if !state.enemy_destruction() {
-                let Some(destruction) = state.enemy.take()
-                else {
-                    todo!() 
-                };}}
-
 
         println!("Your next move:\n\
         1. Attack\n\
@@ -34,8 +26,16 @@ pub fn gaming(state: &mut GameState) {
 
         match action {
             Action::Attack => {
+                // Check if enemy exists
                 if state.enemy_exists() == true {
-                    attack(&mut state.player, &mut state.enemy.as_mut().unwrap())}
+                    // If enemy exists then attack.
+                    attack(&mut state.player, &mut state.enemy.as_mut().unwrap());
+                    // Check if enemy has 0 hull health and destroy if it so.
+                    if !state.enemy_destruction() {
+                        state.enemy.take();
+                        println!("Ship destroyed.")
+                    }
+                }
                 else {
                     println!("No enemies remain.")
                 }},
