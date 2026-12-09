@@ -1,15 +1,22 @@
-// use crate::ship::Ship;
-// use crate::weapons::Weapons::PlasmaCannon;
-// 
-// pub fn create_player() -> Ship {
-// 
-//     Ship {
-//         name: String::from("Player Ship"),
-//         hull_health: 200,
-//         shields: 150,
-//         weapons: PlasmaCannon(100, 100),
-//         // weapons: String::from("Missiles"),
-//         alive: true
-//     }
-// 
-// }
+use crate::input::name_ship;
+use crate::ship::Ship;
+use crate::weapons::MachineGun::MachineGun;
+
+pub fn create_player() -> Ship {
+
+    Ship::new(
+        &*name_ship(),
+        250,
+        50,
+        vec![
+            Box::new(
+                MachineGun{
+                    reserves: 1000,
+                    ammo: 200,
+                    hull_damage: 50,
+                    shield_damage: 25
+                }
+            )
+        ]
+    )
+}
