@@ -1,5 +1,6 @@
 use crate::combat::{attack, enemy_attack, select_weapon, targeting};
 use crate::input::{choose_action, Action, choose_index};
+use crate::sector::change_sector;
 use crate::ship::{create_enemy_ship, EnemyKind, Ship};
 use crate::state::GameState;
 
@@ -55,20 +56,7 @@ pub fn gaming(state: &mut GameState) {
                     targeting(&state.enemy.as_ref().unwrap())
                 }
             }
-            Action::MoveToSec => {
-                let current_location = &state.map.sectors[state.current_sector];
-                println!("Your current location: {}", current_location.name);
-
-                for &destination in &current_location.connections {
-                    // Get the state, find the map, find its sectors and finally search the index of destination value.
-                    let go_to = &state.map.sectors[destination];
-                    println!("[{destination}] {}", go_to.name );
-                }
-                println!("Select destination by index:");
-                let dest_index = choose_index();
-                state.move_to_sec(dest_index);
-
-            }
+            Action::MoveToSec => { change_sector(state)}
             Action::Save => {println!("ToDo"); todo!()}
             Action::Exit => {
                 println!("Exiting..");
