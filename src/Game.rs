@@ -1,4 +1,4 @@
-use crate::combat::{attack, select_weapon, targeting};
+use crate::combat::{attack, enemy_attack, select_weapon, targeting};
 use crate::input::{choose_action, Action};
 use crate::ship::{create_enemy_ship, EnemyKind, Ship};
 use crate::state::GameState;
@@ -16,6 +16,13 @@ pub fn gaming(state: &mut GameState) {
     // Start the game loop.
     loop {
 
+        if state.enemy.is_none() {
+            println!("No enemies.")
+        } else {
+            println!("Hostiles: \n\
+            {} Hull {} Shield {}",
+                     state.enemy.as_ref().unwrap().name, state.enemy.as_ref().unwrap().hull_health, state.enemy.as_ref().unwrap().shields)
+        }
 
         println!("Your status - Hull: {}, Shields: {} \n\
         Your next move:\n\
@@ -38,6 +45,7 @@ pub fn gaming(state: &mut GameState) {
                         state.enemy.take();
                         println!("Ship destroyed.")
                     }
+                    state.round_inc();
                 }
                 else {
                     println!("No enemies remain.")
@@ -59,10 +67,15 @@ pub fn gaming(state: &mut GameState) {
         }
 
 
-        // if state.enemy_exists() == true {
-        //     attack(state.enemy.as_mut().unwrap(), &mut state.player)
-        // 
-        // }
+
+        if state.round % 2 == 0 {
+            if state.enemy_exists() == true {
+                println!("Enemy turn");
+                enemy_attack(state.enemy.as_mut().unwrap(), &mut state.player);
+                state.round_inc();
+            }
+        }
+
 
 
     }
