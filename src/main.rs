@@ -30,7 +30,7 @@ fn main() {
     
     println!("Welcome: {}\n------------------------------------", player_ship.name);
 
-    let mut map = Map::starter();
+    let map = Map::starter();
     // Initialize the game state with the player ship. Then give the state to the gaming loop.
     let mut state = GameState::new(player_ship, map);
 
