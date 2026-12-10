@@ -2,7 +2,8 @@ use crate::ship::{EnemyKind, Ship};
 
 pub struct GameState{
     pub player: Ship,
-    pub enemy: Option<Ship>
+    pub enemy: Option<Ship>,
+    pub round: u32,
 
 }
 
@@ -10,7 +11,7 @@ pub struct GameState{
 impl GameState {
 
     pub fn new(player: Ship) -> Self {
-        Self{player, enemy: None}
+        Self{player, enemy: None, round: 1, }
     }
 
     pub fn enemy_destruction(&self) -> bool {
@@ -21,4 +22,8 @@ impl GameState {
         self.enemy.is_some()
     }
 
+    pub fn round_inc(&mut self) {
+        self.round += 1;
+
+    }
 }
