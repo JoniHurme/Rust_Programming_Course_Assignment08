@@ -27,8 +27,9 @@ fn main() {
     let player_ship = create_player();
     
     
-    println!("Your ship name: {}", player_ship.name);
+    println!("Welcome: {}\n------------------------------------", player_ship.name);
 
+    // Initialize the game state with the player ship. Then give the state to the gaming loop.
     let mut state = GameState::new(player_ship);
 
     gaming(&mut state);
