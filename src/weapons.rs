@@ -6,6 +6,7 @@ mod Missiles;
 
 // The weapon is a trait which gets implemented on the different weapon types.
 pub trait Weapon {
+    fn name(&self) -> &str;
     fn ammo_count(&self) -> u32;
     
     fn fire(&mut self) -> Option<Damage>;

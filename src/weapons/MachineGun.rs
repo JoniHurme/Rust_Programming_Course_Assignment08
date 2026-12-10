@@ -8,6 +8,10 @@ pub struct MachineGun {
 }
 
 impl Weapon for MachineGun {
+    fn name(&self) -> &str {
+        return "MachineGun"
+    }
+
     fn ammo_count(&self) -> u32 {
         self.ammo
     }

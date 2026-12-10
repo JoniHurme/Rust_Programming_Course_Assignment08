@@ -7,6 +7,10 @@ pub struct Missiles {
 }
 
 impl Weapon for Missiles {
+    fn name(&self) -> &str {
+        todo!()
+    }
+
     fn ammo_count(&self) -> u32 {
         todo!()
     }
