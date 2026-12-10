@@ -1,5 +1,5 @@
 use crate::combat::{attack, enemy_attack, select_weapon, targeting};
-use crate::input::{choose_action, Action};
+use crate::input::{choose_action, Action, choose_index};
 use crate::ship::{create_enemy_ship, EnemyKind, Ship};
 use crate::state::GameState;
 
@@ -56,7 +56,18 @@ pub fn gaming(state: &mut GameState) {
                 }
             }
             Action::MoveToSec => {
-                select_weapon(&state.player);
+                let current_location = &state.map.sectors[state.current_sector];
+                println!("Your current location: {}", current_location.name);
+
+                for &destination in &current_location.connections {
+                    // Get the state, find the map, find its sectors and finally search the index of destination value.
+                    let go_to = &state.map.sectors[destination];
+                    println!("[{destination}] {}", go_to.name );
+                }
+                println!("Select destination by index:");
+                let dest_index = choose_index();
+                state.move_to_sec(dest_index);
+
             }
             Action::Save => {println!("ToDo"); todo!()}
             Action::Exit => {
@@ -67,7 +78,6 @@ pub fn gaming(state: &mut GameState) {
         }
 
 
-
         if state.round % 2 == 0 {
             if state.enemy_exists() == true {
                 println!("Enemy turn");
@@ -75,9 +85,6 @@ pub fn gaming(state: &mut GameState) {
                 state.round_inc();
             }
         }
-
-
-
     }
 
 
