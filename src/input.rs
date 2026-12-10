@@ -47,3 +47,10 @@ pub fn choose_action() -> Action {
 
 }
 
+pub fn choose_index() -> usize{
+    let input = input_reader();
+    let input_num = input.trim().parse::<usize>().unwrap_or(0);
+
+    input_num
+}
+
