@@ -1,5 +1,6 @@
 use crate::input::choose_index;
 use crate::ship::Ship;
+use crate::state::GameState;
 use crate::weapons::{Damage, Weapon};
 
 
@@ -55,5 +56,20 @@ pub fn targeting(target: &Ship) {
 
     println!("Select target: {}", target.name);
 
+}
 
+pub fn handle_attack(state: &mut GameState) {
+    // Check if enemy exists
+    if state.enemy_exists() == true {
+        // If enemy exists then attack.
+        attack(&mut state.player, &mut state.enemy.as_mut().unwrap());
+        // Check if enemy has 0 hull health and destroy if it so.
+        if !state.enemy_destruction() {
+            state.enemy.take();
+            println!("Ship destroyed.")
+        }
+        state.round_inc();
+    }
+    else {
+        println!("No enemies remain.") }
 }

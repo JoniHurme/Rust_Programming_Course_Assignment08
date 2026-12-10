@@ -1,4 +1,4 @@
-use crate::combat::{attack, enemy_attack, select_weapon, targeting};
+use crate::combat::{attack, enemy_attack, handle_attack, select_weapon, targeting};
 use crate::input::{choose_action, Action, choose_index};
 use crate::sector::change_sector;
 use crate::ship::{create_enemy_ship, EnemyKind, Ship};
@@ -36,21 +36,7 @@ pub fn gaming(state: &mut GameState) {
 
         let action = choose_action();
         match action {
-            Action::Attack => {
-                // Check if enemy exists
-                if state.enemy_exists() == true {
-                    // If enemy exists then attack.
-                    attack(&mut state.player, &mut state.enemy.as_mut().unwrap());
-                    // Check if enemy has 0 hull health and destroy if it so.
-                    if !state.enemy_destruction() {
-                        state.enemy.take();
-                        println!("Ship destroyed.")
-                    }
-                    state.round_inc();
-                }
-                else {
-                    println!("No enemies remain.")
-                }},
+            Action::Attack => { handle_attack(state)},
             Action::Move => {
                 if state.enemy_exists() == true {
                     targeting(&state.enemy.as_ref().unwrap())
