@@ -29,7 +29,7 @@ pub fn gaming(state: &mut GameState) {
         Your next move:\n\
         1. Attack\n\
         2. Move \n\
-        3. Change sectorn\n\
+        3. Change sector\n\
         4. Save game\n\
         5. Exit\n\
         ====================", state.player.hull_health, state.player.shields);
