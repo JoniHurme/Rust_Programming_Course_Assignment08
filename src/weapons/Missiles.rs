@@ -8,24 +8,29 @@ pub struct Missiles {
 
 impl Weapon for Missiles {
     fn name(&self) -> &str {
-        todo!()
+        return "Missile Launcer";
     }
 
     fn ammo_count(&self) -> u32 {
-        todo!()
+        self.ammo
     }
 
 
     fn fire(&mut self) -> Option<Damage> {
-        todo!()
+        if self.ammo == 0 {
+            return None
+        }
+        self.ammo -= 2;
+        Some(Damage{hull_damage: self.hull_damage, shield_damage: self.shield_damage})
+
     }
 
     fn hull_damage(&self) -> u32 {
-        todo!()
+        self.hull_damage
     }
 
     fn shield_damage(&self) -> u32 {
-        todo!()
+        self.shield_damage
     }
 
     fn reload(&mut self) -> u32 {
