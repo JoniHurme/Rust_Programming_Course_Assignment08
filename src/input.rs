@@ -20,10 +20,10 @@ pub fn name_ship() -> String {
 pub enum Action {
     Attack,
     // Move is an action that moves the player closer to the enemy.
-    Move,
+    // Move,
     // MoveToSec moves the player to another sector
     MoveToSec,
-    Save,
+    // Save,
     Exit,
     Invalid,
 }
@@ -36,10 +36,10 @@ pub fn choose_action() -> Action {
 
     match input_num {
         1 => Action::Attack,
-        2 => Action::Move,
-        3 => Action::MoveToSec,
-        4 => Action::Save,
-        5 => Action::Exit,
+        // 2 => Action::Move,
+        2=> Action::MoveToSec,
+        // 4 => Action::Save,
+        3 => Action::Exit,
         _ => {
             Action::Invalid
         }

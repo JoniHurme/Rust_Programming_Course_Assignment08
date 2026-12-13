@@ -34,10 +34,8 @@ pub fn gaming(state: &mut GameState) {
             }
             println!("Your next move:\n\
         1. Attack\n\
-        2. Move \n\
-        3. Change sector\n\
-        4. Save game\n\
-        5. Exit\n\
+        2. Change sector\n\
+        3. Exit\n\
         Your status - Hull: {} Shields: {} | Remaining AP: {} | Current sector: {} | Round: {} \n\
         ====================",
                      state.player.hull_health, state.player.shields,
@@ -47,9 +45,9 @@ pub fn gaming(state: &mut GameState) {
             let action = choose_action();
             match action {
                 Action::Attack => { handle_attack(state)},
-                Action::Move => { println!("ToDo") }
+                // Action::Move => { println!("ToDo") }
                 Action::MoveToSec => { change_sector(state)}
-                Action::Save => {println!("ToDo"); }
+                // Action::Save => {println!("ToDo"); }
                 Action::Exit => {
                     println!("Exiting..");
                     return;
