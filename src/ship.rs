@@ -10,8 +10,7 @@ pub struct Ship {
     pub name: String,
     pub hull_health: u32,
     pub shields: u32,
-    pub alive: bool,
-    
+
     // They are in their own file and have their own stats and behavior.
     // We need the Box and dyn keywords because the compiler does not know the size of these things at compile time, nor does it know what type the vec will ultimately have.
     pub weapons: Vec<Box<dyn Weapon>>,
@@ -42,7 +41,6 @@ impl Ship {
             name: name.to_string(),
             hull_health,
             shields,
-            alive: true,
             weapons,
             action_points,
             action_points_max
