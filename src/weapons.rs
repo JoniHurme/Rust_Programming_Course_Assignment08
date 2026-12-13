@@ -2,7 +2,7 @@
 
 pub(crate) mod MachineGun;
 pub(crate) mod PlasmaCannon;
-mod Missiles;
+pub(crate) mod Missiles;
 
 // The weapon is a trait which gets implemented on the different weapon types.
 pub trait Weapon {
