@@ -7,6 +7,7 @@ pub struct GameState{
     pub round: u32,
     pub map: Map,
     pub current_sector: usize,
+    pub escape_deadline: Option<u32>
 
 }
 
@@ -19,8 +20,9 @@ impl GameState {
             enemy: None,
             round: 1,
             map,
-            current_sector: 0
-    }}
+            current_sector: 0,
+            escape_deadline: None,
+        }}
 
     pub fn enemy_destruction(&self) -> bool {
         self.enemy.as_ref().unwrap().hull_health > 0
@@ -33,6 +35,10 @@ impl GameState {
     pub fn round_inc(&mut self) {
         self.round += 1;
 
+    }
+
+    pub fn reset_round_count(&mut self) {
+        self.round = 1;
     }
 
     pub fn move_to_sec(&mut self, sector: usize) {
