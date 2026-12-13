@@ -15,6 +15,11 @@ pub fn gaming(state: &mut GameState) {
     // Start the game loop.
     loop {
 
+        if state.player.hull_health == 0 {
+            println!("Your ship has been destroyed. Better luck next time.");
+            return;
+        }
+
         // player loop
         while state.player.action_points < state.player.action_points_max {
             let current_location = &state.map.sectors[state.current_sector];
