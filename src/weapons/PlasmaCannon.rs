@@ -25,11 +25,11 @@ impl Weapon for PlasmaCannon {
     }
 
     fn hull_damage(&self) -> u32 {
-        todo!()
+        self.hull_damage
     }
 
     fn shield_damage(&self) -> u32 {
-        todo!()
+        self.shield_damage
     }
 
     fn reload(&mut self) -> u32 {
