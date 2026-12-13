@@ -20,7 +20,7 @@ pub struct Ship {
     // For example shooting a pistol could cost 1 point and the units has 5. It can shoot the pistol 5 times in one round.
     pub action_points: u32,
     pub action_points_max: u32,
-    
+
 }
 
 impl Ship {
@@ -92,6 +92,19 @@ impl Ship {
             2,
         )
     }
+
+    pub fn final_boss() -> Self {
+        Self::new(
+            "Final Boss",
+            500,
+            250,
+            vec![
+
+            ],
+            0,
+            4
+        )
+    }
     
 
 }
@@ -99,6 +112,7 @@ impl Ship {
 pub enum EnemyKind {
     Patrol,
     HeavyPatrol,
+    Boss,
 }
 
 // function to spawn enemy ships.
@@ -106,5 +120,6 @@ pub fn create_enemy_ship(kind: EnemyKind) -> Ship {
     match kind {
         EnemyKind::Patrol => Ship::enemy_patrol(),
         EnemyKind::HeavyPatrol => Ship::enemy_heavy_patrol(),
+        EnemyKind::Boss => Ship::final_boss(),
     }
 }
