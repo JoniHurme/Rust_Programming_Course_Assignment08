@@ -6,9 +6,8 @@ use crate::state::GameState;
 
 pub fn gaming(state: &mut GameState) {
 
-    // Spawns 2 enemies before the game loop starts. Later the enemy spawns are tied to sectors.
+    // Spawns 1 enemy patrol. Later sectors have their own forces that spawn but the first one comes like this.
     if state.enemies.is_empty() {
-        state.enemies.push(create_enemy_ship(EnemyKind::Patrol));
         state.enemies.push(create_enemy_ship(EnemyKind::Patrol));
     }
 
