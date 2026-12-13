@@ -83,16 +83,65 @@ impl Sector {
 
 
 pub fn change_sector(state: &mut GameState) {
+
+    /*
+    If enemy is still alive fleeing from combat takes a few turns to do.
+    If enemies have been destroyed then jump is immediate.
+    */
+
+    // If no enemies are alive, the player can just jump to another sector.
+    if !state.enemy_exists() {
+        destination_dialog(state);
+        return;
+    }
+
+    /*
+    When the function is called the state is checked from GameState.rs.
+    Match the state.escape_deadline. If it is Some escape has been initiated.
+    If it is None escape has not been initiated, and it will be changed to Some.
+    */
+    match state.escape_deadline {
+        Some(escape_possible) => {
+            if state.round >= escape_possible {
+                println!("Escape!");
+                destination_dialog(state);
+                state.escape_deadline = None;
+            } else {
+                println!("Escape being prepared. Survive for {} rounds.", escape_possible - state.round)
+            }
+        }
+        // None when escape is not in progress so it is to be initiated.
+        None => {
+
+            let escape_possible = state.round + 4;
+            state.escape_deadline = Some(escape_possible);
+            println!("Escape initiated. Survive for {} rounds.", escape_possible - state.round);
+            state.round_inc();
+        }
+    }
+}
+
+
+pub fn destination_dialog(state: &mut GameState) {
+
     let current_location = &state.map.sectors[state.current_sector];
     println!("Your current location: {}", current_location.name);
 
+    println!("Available destinations:");
     for &destination in &current_location.connections {
         // Get the state, find the map, find its sectors and finally search the index of destination value.
         let go_to = &state.map.sectors[destination];
         println!("[{destination}] {}", go_to.name );
     }
+    sector_selection(state)
+}
+
+pub fn sector_selection(state: &mut GameState) {
+
+    // Move to selected index, remove the enemy if it was left behind, and finally reset the round timer.
     println!("Select destination by index:");
     let dest_index = choose_index();
     state.move_to_sec(dest_index);
+    state.enemy.take();
+    state.reset_round_count();
 }
-
