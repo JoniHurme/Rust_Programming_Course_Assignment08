@@ -1,5 +1,6 @@
 use std::fmt::{Display, Formatter};
 use crate::input::choose_index;
+use crate::ship::{create_enemy_ship, Ship, EnemyKind};
 use crate::state::GameState;
 
 pub struct Sector {
@@ -82,6 +83,17 @@ impl Sector {
 }
 
 
+pub fn hostile_forces(sector: usize) -> Vec<Ship> {
+    match sector {
+        // 0 => vec![create_enemy_ship(EnemyKind::Patrol)],
+        1 => vec![create_enemy_ship(EnemyKind::Patrol), create_enemy_ship(EnemyKind::Patrol)],
+        2 => vec![create_enemy_ship(EnemyKind::HeavyPatrol), create_enemy_ship(EnemyKind::Patrol)],
+        3 => vec![create_enemy_ship(EnemyKind::Boss)],
+        _ => vec![]
+    }
+}
+
+
 pub fn change_sector(state: &mut GameState) {
 
     /*
@@ -143,6 +155,6 @@ pub fn sector_selection(state: &mut GameState) {
     println!("Select destination by index:");
     let dest_index = choose_index();
     state.move_to_sec(dest_index);
-    state.enemies.clear();
+    state.enemies = hostile_forces(dest_index);
     state.reset_round_count();
 }
