@@ -30,6 +30,7 @@ pub fn enemy_attack(attacker: &mut Ship, player: &mut Ship) {
     match weapon.fire() {
         Some(damage) => {
             player.take_damage(&damage);
+            println!("{} dealt damage!", attacker.name )
         }
         None => {
             return;
@@ -52,20 +53,32 @@ pub fn select_weapon(shooter: &Ship) -> usize {
 
 }
 
-pub fn targeting(target: &Ship) {
+pub fn targeting(state: &mut GameState) -> usize {
 
-    println!("Select target: {}", target.name);
+    println!("Select target: ", );
+    let mut index = 0;
+    for enemy in &state.enemies {
+        println!("{} {} Hull: {} Shields: {}",index, enemy.name, enemy.hull_health, enemy.shields);
+        index += 1;
+    }
+    choose_index()
+
 
 }
 
 pub fn handle_attack(state: &mut GameState) {
     // Check if enemy exists
-    if state.enemy_exists() == true {
+    if !state.enemies.is_empty()
+    {
         // If enemy exists then attack.
-        attack(&mut state.player, &mut state.enemy.as_mut().unwrap());
+        let target_index = targeting(state);
+        let mut target_ship = &mut state.enemies[target_index];
+        attack(&mut state.player, &mut target_ship
+               // &mut state.enemy.as_mut().unwrap()
+        );
         // Check if enemy has 0 hull health and destroy if it so.
-        if !state.enemy_destruction() {
-            state.enemy.take();
+        if !state.enemy_destruction(target_index) {
+            state.enemies.remove(target_index);
             println!("Ship destroyed.")
         }
         state.round_inc();
