@@ -1,6 +1,7 @@
 use crate::ship::Ship;
 use crate::weapons::MachineGun::MachineGun;
 use crate::weapons::PlasmaCannon::PlasmaCannon;
+use crate::weapons::Missiles::Missiles;
 
 impl Ship {
 
@@ -15,15 +16,9 @@ impl Ship {
                 Box::new(MachineGun{
                     reserves: 5000,
                     ammo: 100,
-                    hull_damage: 50,
-                    shield_damage: 25,
+                    hull_damage: 30,
+                    shield_damage: 15,
                 }),
-                Box::new(
-                    PlasmaCannon{
-                        ammo: 50,
-                        hull_damage: 25,
-                        shield_damage: 50,
-                    })
             ],
             0,
             1,
@@ -34,13 +29,21 @@ impl Ship {
     pub fn enemy_heavy_patrol() -> Self {
         Self::new(
             "Enemy Heavy Patrol",
-            200,
+            150,
             100,
             vec![
                 Box::new(
+                    MachineGun{
+                        reserves: 1000,
+                        ammo: 200,
+                        hull_damage: 30,
+                        shield_damage: 15,
+                    }
+                ),
+                Box::new(
                     PlasmaCannon{
                         ammo: 50,
-                        hull_damage: 25,
+                        hull_damage: 15,
                         shield_damage: 50
                     })
             ],
@@ -52,9 +55,23 @@ impl Ship {
     pub fn final_boss() -> Self {
         Self::new(
             "Final Boss",
-            500,
-            250,
+           250,
+            200,
             vec![
+                Box::new(
+                    PlasmaCannon{
+                        ammo: 50,
+                        hull_damage: 25,
+                        shield_damage: 75,
+                    }
+                ),
+                Box::new(
+                    Missiles{
+                        ammo: 20,
+                        hull_damage: 75,
+                        shield_damage: 50,
+                    }
+                )
 
             ],
             0,
