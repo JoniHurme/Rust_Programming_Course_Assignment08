@@ -30,10 +30,12 @@ pub fn enemy_attack(attacker: &mut Ship, player: &mut Ship) {
     match weapon.fire() {
         Some(damage) => {
             player.take_damage(&damage);
-            println!("{} dealt damage!", attacker.name )
+            attacker.action_points += 1;
         }
         None => {
-            return;
+            weapon.reload();
+            attacker.action_points += 1;
+            println!("{} reloaded.", attacker.name)
         }
     }
 }
@@ -74,14 +76,13 @@ pub fn handle_attack(state: &mut GameState) {
         let target_index = targeting(state);
         let mut target_ship = &mut state.enemies[target_index];
         attack(&mut state.player, &mut target_ship
-               // &mut state.enemy.as_mut().unwrap()
         );
         // Check if enemy has 0 hull health and destroy if it so.
         if !state.enemy_destruction(target_index) {
             state.enemies.remove(target_index);
             println!("Ship destroyed.")
         }
-        state.round_inc();
+        state.player.action_points += 1;
     }
     else {
         println!("No enemies remain.") }
