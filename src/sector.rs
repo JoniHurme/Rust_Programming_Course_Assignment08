@@ -90,7 +90,7 @@ pub fn change_sector(state: &mut GameState) {
     */
 
     // If no enemies are alive, the player can just jump to another sector.
-    if !state.enemy_exists() {
+    if state.enemy_exists() {
         destination_dialog(state);
         return;
     }
@@ -142,6 +142,6 @@ pub fn sector_selection(state: &mut GameState) {
     println!("Select destination by index:");
     let dest_index = choose_index();
     state.move_to_sec(dest_index);
-    state.enemy.take();
+    state.enemies.clear();
     state.reset_round_count();
 }
