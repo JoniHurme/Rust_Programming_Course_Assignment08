@@ -6,44 +6,43 @@ use crate::state::GameState;
 
 pub fn gaming(state: &mut GameState) {
 
-
-    // Spawns the enemy. Right now the game is just about shooting at 1 enemy ship so this will do.
-    if state.enemy.is_none() {
-        state.enemy = Some(create_enemy_ship(EnemyKind::Patrol));
-        println!("Hostile ship spotted:\n\
-        Type: {}! \n------------------", state.enemy.as_ref().unwrap().name);
+    // Spawns 2 enemies before the game loop starts. Later the enemy spawns are tied to sectors.
+    if state.enemies.is_empty() {
+        state.enemies.push(create_enemy_ship(EnemyKind::Patrol));
+        state.enemies.push(create_enemy_ship(EnemyKind::Patrol));
     }
 
     // Start the game loop.
     loop {
 
-        if state.enemy.is_none() {
+        if state.enemies.is_empty() {
             println!("No enemies.")
         } else {
-            println!("Hostiles: \n\
-            {} Hull {} Shield {}",
-                     state.enemy.as_ref().unwrap().name, state.enemy.as_ref().unwrap().hull_health, state.enemy.as_ref().unwrap().shields)
+            println!("Enemies: ");
+            for enemy in &state.enemies {
+                println!("{} Hull: {} Shields: {}", enemy.name, enemy.hull_health, enemy.shields)
+            }
         }
 
+        let current_location = &state.map.sectors[state.current_sector];
+
         println!("Your status - Hull: {}, Shields: {} \n\
+        Current sector: {} \n\
+        Round: {} \n\
         Your next move:\n\
         1. Attack\n\
         2. Move \n\
         3. Change sector\n\
         4. Save game\n\
         5. Exit\n\
-        ====================", state.player.hull_health, state.player.shields);
+        ====================", state.player.hull_health, state.player.shields, current_location.name, state.round);
 
         let action = choose_action();
         match action {
             Action::Attack => { handle_attack(state)},
-            Action::Move => {
-                if state.enemy_exists() == true {
-                    targeting(&state.enemy.as_ref().unwrap())
-                }
-            }
+            Action::Move => { println!("ToDo") }
             Action::MoveToSec => { change_sector(state)}
-            Action::Save => {println!("ToDo"); todo!()}
+            Action::Save => {println!("ToDo"); }
             Action::Exit => {
                 println!("Exiting..");
                 break
@@ -51,14 +50,6 @@ pub fn gaming(state: &mut GameState) {
             Action::Invalid => println!("Invalid input. Try again.")
         }
 
-
-        if state.round % 2 == 0 {
-            if state.enemy_exists() == true {
-                println!("Enemy turn");
-                enemy_attack(state.enemy.as_mut().unwrap(), &mut state.player);
-                state.round_inc();
-            }
-        }
     }
 
 
