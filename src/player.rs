@@ -8,7 +8,7 @@ pub fn create_player() -> Ship {
     Ship::new(
         &*name_ship(),
         250,
-        50,
+        250,
         vec![
             Box::new(
                 MachineGun{
@@ -23,6 +23,8 @@ pub fn create_player() -> Ship {
                     hull_damage: 10,
                     shield_damage: 50,
                 }),
-        ]
+        ],
+        0,
+        2,
     )
 }
