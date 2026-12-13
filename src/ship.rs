@@ -16,6 +16,11 @@ pub struct Ship {
     // We need the Box and dyn keywords because the compiler does not know the size of these things at compile time, nor does it know what type the vec will ultimately have.
     pub weapons: Vec<Box<dyn Weapon>>,
 
+    // Action points. Similar to something like Xenonauts where your unit has a certain amount of points that they can use.
+    // For example shooting a pistol could cost 1 point and the units has 5. It can shoot the pistol 5 times in one round.
+    pub action_points: u32,
+    pub action_points_max: u32,
+    
 }
 
 impl Ship {
@@ -23,20 +28,24 @@ impl Ship {
     pub fn take_damage(&mut self, damage: &Damage) {
 
         if self.shields > 0 {
-            self.shields = self.shields.saturating_sub(damage.shield_damage)
+            self.shields = self.shields.saturating_sub(damage.shield_damage);
+            println!("{} takes {} shield damage.", self.name, damage.shield_damage);
         } else {
-            self.hull_health = self.hull_health.saturating_sub(damage.hull_damage)
+            self.hull_health = self.hull_health.saturating_sub(damage.hull_damage);
+            println!("{} takes {} hull damage.", self.name, damage.hull_damage)
         }
 
     }
 
-    pub fn new(name: &str, hull_health: u32, shields: u32 , weapons: Vec<Box<dyn Weapon>>) -> Ship {
+    pub fn new(name: &str, hull_health: u32, shields: u32 , weapons: Vec<Box<dyn Weapon>>, action_points: u32, action_points_max: u32) -> Ship {
         Self {
             name: name.to_string(),
             hull_health,
             shields,
             alive: true,
             weapons,
+            action_points,
+            action_points_max
         }
     }
 
@@ -44,7 +53,8 @@ impl Ship {
     pub fn enemy_patrol() -> Self {
         Self::new(
             "Enemy Patrol",
-            150, 50,
+            50,
+            50,
             vec![
                 Box::new(MachineGun{
                     reserves: 5000,
@@ -59,6 +69,8 @@ impl Ship {
                         shield_damage: 50,
                     })
             ],
+            0,
+            1,
         )
     }
 
@@ -66,7 +78,8 @@ impl Ship {
     pub fn enemy_heavy_patrol() -> Self {
         Self::new(
             "Enemy Heavy Patrol",
-            200, 100,
+            200,
+            100,
             vec![
                 Box::new(
                     PlasmaCannon{
@@ -74,7 +87,9 @@ impl Ship {
                         hull_damage: 25,
                         shield_damage: 50
                     })
-            ]
+            ],
+            0,
+            2,
         )
     }
     
