@@ -15,41 +15,64 @@ pub fn gaming(state: &mut GameState) {
     // Start the game loop.
     loop {
 
-        if state.enemies.is_empty() {
-            println!("No enemies.")
-        } else {
-            println!("Enemies: ");
-            for enemy in &state.enemies {
-                println!("{} Hull: {} Shields: {}", enemy.name, enemy.hull_health, enemy.shields)
+        // player loop
+        while state.player.action_points < state.player.action_points_max {
+            let current_location = &state.map.sectors[state.current_sector];
+
+            if state.enemies.is_empty() {
+                println!("No enemies.")
+            } else {
+                println!("Enemies: ");
+                for enemy in &state.enemies {
+                    println!("{} Hull: {} Shields: {}", enemy.name, enemy.hull_health, enemy.shields)
+                }
+                println!("------------------------------------")
             }
-        }
-
-        let current_location = &state.map.sectors[state.current_sector];
-
-        println!("Your status - Hull: {}, Shields: {} \n\
-        Current sector: {} \n\
-        Round: {} \n\
-        Your next move:\n\
+            println!("Your next move:\n\
         1. Attack\n\
         2. Move \n\
         3. Change sector\n\
         4. Save game\n\
         5. Exit\n\
-        ====================", state.player.hull_health, state.player.shields, current_location.name, state.round);
+        Your status - Hull: {} Shields: {} | Remaining AP: {} | Current sector: {} | Round: {} \n\
+        ====================",
+                     state.player.hull_health, state.player.shields,
+                     state.player.action_points_max - state.player.action_points,
+                     current_location.name, state.round);
 
-        let action = choose_action();
-        match action {
-            Action::Attack => { handle_attack(state)},
-            Action::Move => { println!("ToDo") }
-            Action::MoveToSec => { change_sector(state)}
-            Action::Save => {println!("ToDo"); }
-            Action::Exit => {
-                println!("Exiting..");
-                break
+            let action = choose_action();
+            match action {
+                Action::Attack => { handle_attack(state)},
+                Action::Move => { println!("ToDo") }
+                Action::MoveToSec => { change_sector(state)}
+                Action::Save => {println!("ToDo"); }
+                Action::Exit => {
+                    println!("Exiting..");
+                    return;
+                }
+                Action::Invalid => println!("Invalid input. Try again.")
             }
-            Action::Invalid => println!("Invalid input. Try again.")
+
+
+        //     End of player loop
         }
 
+        for enemy in (&mut state.enemies) {
+
+
+            while enemy.action_points < enemy.action_points_max {
+                enemy_attack(enemy, &mut state.player);
+                enemy.action_points += 1;
+            }
+            enemy.action_points = 0;
+
+        }
+
+        state.round_inc();
+        state.player.action_points = 0;
+
+
+    //     End of game loop
     }
 
 
