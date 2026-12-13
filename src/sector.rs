@@ -114,6 +114,7 @@ pub fn change_sector(state: &mut GameState) {
         None => {
 
             let escape_possible = state.round + 4;
+            state.player.action_points += 1;
             state.escape_deadline = Some(escape_possible);
             println!("Escape initiated. Survive for {} rounds.", escape_possible - state.round);
             state.round_inc();
