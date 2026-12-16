@@ -153,8 +153,21 @@ pub fn sector_selection(state: &mut GameState) {
 
     // Move to selected index, remove the enemy if it was left behind, and finally reset the round timer.
     println!("Select destination by index:");
-    let dest_index = choose_index();
-    state.move_to_sec(dest_index);
-    state.enemies = hostile_forces(dest_index);
-    state.reset_round_count();
+
+    loop {
+
+        let dest_index = choose_index();
+        let current_location = &state.map.sectors[state.current_sector];
+
+        if current_location.connections.contains(&dest_index) {
+
+            state.move_to_sec(dest_index);
+            state.enemies = hostile_forces(dest_index);
+            state.reset_round_count();
+            return;
+
+        } else {
+            println!("Invalid value.")
+        }
+    }
 }
