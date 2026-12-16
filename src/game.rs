@@ -1,7 +1,7 @@
-use crate::combat::{attack, enemy_attack, handle_attack, select_weapon, targeting};
-use crate::input::{choose_action, Action, choose_index};
+use crate::combat::{enemy_attack, handle_attack};
+use crate::input::{choose_action, Action};
 use crate::sector::change_sector;
-use crate::ship::{create_enemy_ship, EnemyKind, Ship};
+use crate::ship::{create_enemy_ship, EnemyKind};
 use crate::state::GameState;
 
 pub fn gaming(state: &mut GameState) {
@@ -44,7 +44,7 @@ pub fn gaming(state: &mut GameState) {
 
             let action = choose_action();
             match action {
-                Action::Attack => { 
+                Action::Attack => {
                     handle_attack(state);
                     if state.boss_destroyed == true {
                         println!("You win!");
@@ -65,7 +65,7 @@ pub fn gaming(state: &mut GameState) {
         //     End of player loop
         }
 
-        for enemy in (&mut state.enemies) {
+        for enemy in &mut state.enemies {
 
 
             while enemy.action_points < enemy.action_points_max {
