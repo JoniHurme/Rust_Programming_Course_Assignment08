@@ -132,10 +132,15 @@ pub fn handle_attack(state: &mut GameState) {
         // If enemy exists then attack.
         let target_index = targeting(state);
         let mut target_ship = &mut state.enemies[target_index];
-        attack(&mut state.player, &mut target_ship
-        );
+        attack(&mut state.player, &mut target_ship);
         // Check if enemy has 0 hull health and destroy if it so.
         if !state.enemy_destruction(target_index) {
+
+            let ship = &state.enemies[target_index];
+            if ship.is_boss == true {
+                state.boss_destroyed()
+            }
+
             state.enemies.remove(target_index);
             println!("Ship destroyed.")
         }
