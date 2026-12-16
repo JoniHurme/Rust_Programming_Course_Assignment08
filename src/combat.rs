@@ -1,7 +1,6 @@
 use crate::input::choose_index;
 use crate::ship::Ship;
 use crate::state::GameState;
-use crate::weapons::{Damage, Weapon};
 
 
 pub fn attack(attacker: &mut Ship, defender: &mut Ship) {
@@ -13,9 +12,6 @@ pub fn attack(attacker: &mut Ship, defender: &mut Ship) {
 
             defender.take_damage(&damage);
 
-            let ammo = weapon.ammo_count();
-            // println!("{} has {} hull and {} shields left", defender.name, defender.hull_health, defender.shields);
-            // println!("Attacking party ({}) has {} ammo left.",attacker.name, ammo );
             println!("-----------------------------------------");
         }
         None => {
