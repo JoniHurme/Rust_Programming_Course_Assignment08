@@ -44,7 +44,13 @@ pub fn gaming(state: &mut GameState) {
 
             let action = choose_action();
             match action {
-                Action::Attack => { handle_attack(state)},
+                Action::Attack => { 
+                    handle_attack(state);
+                    if state.boss_destroyed == true {
+                        println!("You win!");
+                        return;
+                    }
+                },
                 // Action::Move => { println!("ToDo") }
                 Action::MoveToSec => { change_sector(state)}
                 // Action::Save => {println!("ToDo"); }
