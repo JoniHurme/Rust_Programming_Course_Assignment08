@@ -1,5 +1,5 @@
-use crate::sector::{Map, Sector};
-use crate::ship::{EnemyKind, Ship};
+use crate::sector::{Map};
+use crate::ship::{Ship};
 
 pub struct GameState{
     pub player: Ship,
@@ -7,7 +7,8 @@ pub struct GameState{
     pub round: u32,
     pub map: Map,
     pub current_sector: usize,
-    pub escape_deadline: Option<u32>
+    pub escape_deadline: Option<u32>,
+    pub boss_destroyed: bool,
 
 }
 
@@ -22,7 +23,12 @@ impl GameState {
             map,
             current_sector: 0,
             escape_deadline: None,
+            boss_destroyed: false,
         }}
+
+    pub fn boss_destroyed(&mut self) {
+        self.boss_destroyed = true;
+    }
 
     pub fn enemy_destruction(&self, enemy_index: usize) -> bool {
 
