@@ -19,6 +19,8 @@ pub struct Ship {
     // For example shooting a pistol could cost 1 point and the units has 5. It can shoot the pistol 5 times in one round.
     pub action_points: u32,
     pub action_points_max: u32,
+    
+    pub is_boss: bool,
 
 }
 
@@ -36,14 +38,15 @@ impl Ship {
 
     }
 
-    pub fn new(name: &str, hull_health: u32, shields: u32 , weapons: Vec<Box<dyn Weapon>>, action_points: u32, action_points_max: u32) -> Ship {
+    pub fn new(name: &str, hull_health: u32, shields: u32 , weapons: Vec<Box<dyn Weapon>>, action_points: u32, action_points_max: u32, is_boss: bool) -> Ship {
         Self {
             name: name.to_string(),
             hull_health,
             shields,
             weapons,
             action_points,
-            action_points_max
+            action_points_max,
+            is_boss,
         }
     }
 

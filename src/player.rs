@@ -34,5 +34,6 @@ pub fn create_player() -> Ship {
         ],
         0,
         2,
+        false,
     )
 }

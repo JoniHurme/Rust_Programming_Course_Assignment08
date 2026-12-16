@@ -22,6 +22,7 @@ impl Ship {
             ],
             0,
             1,
+            false,
         )
     }
 
@@ -49,14 +50,15 @@ impl Ship {
             ],
             0,
             2,
+            false,
         )
     }
 
     pub fn final_boss() -> Self {
         Self::new(
             "Final Boss",
-           250,
-            200,
+           20,
+            0,
             vec![
                 Box::new(
                     PlasmaCannon{
@@ -72,10 +74,10 @@ impl Ship {
                         shield_damage: 50,
                     }
                 )
-
             ],
             0,
-            4
+            4,
+            true,
         )
     }
 
