@@ -1,12 +1,7 @@
-use ship::{EnemyKind};
-use crate::combat::{attack, };
-use crate::Game::gaming;
-use crate::input::name_ship;
+use crate::game::gaming;
 use crate::player::create_player;
-use crate::sector::{Map, Sector};
-use crate::ship::{create_enemy_ship};
+use crate::sector::{Map};
 use crate::state::GameState;
-use crate::weapons::{Weapon};
 
 mod ship;
 mod enemy;
@@ -15,7 +10,7 @@ mod player;
 mod sector;
 mod combat;
 mod input;
-mod Game;
+mod game;
 mod state;
 
 fn main() {
