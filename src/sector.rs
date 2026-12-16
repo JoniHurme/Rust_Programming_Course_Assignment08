@@ -48,7 +48,7 @@ impl Sector {
         }
     }
 
-    // Distinct sectors. They are ina vec that is 0 indexed. The vec that shows the connections is therefore annyoing to read.
+    // Distinct sectors. They are ina vec that is 0 indexed. The vec that shows the connections is therefore annoying to read.
     // Sector 1 has access to sector 1 because sector 1 is actually sector 2.
     // ToDo Maybe rename the sectors so that it is less annoying to set the connections.
     pub fn sector1() -> Self {
