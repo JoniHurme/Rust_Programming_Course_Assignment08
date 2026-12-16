@@ -1,8 +1,8 @@
 // This file holds all the weapon related things. These include types and stats.
 
-pub(crate) mod MachineGun;
-pub(crate) mod PlasmaCannon;
-pub(crate) mod Missiles;
+pub(crate) mod machine_gun;
+pub(crate) mod plasma_cannon;
+pub(crate) mod missiles;
 
 // The weapon is a trait which gets implemented on the different weapon types.
 pub trait Weapon {

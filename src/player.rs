@@ -1,8 +1,8 @@
 use crate::input::name_ship;
 use crate::ship::Ship;
-use crate::weapons::MachineGun::MachineGun;
-use crate::weapons::Missiles::Missiles;
-use crate::weapons::PlasmaCannon::PlasmaCannon;
+use crate::weapons::machine_gun::MachineGun;
+use crate::weapons::missiles::Missiles;
+use crate::weapons::plasma_cannon::PlasmaCannon;
 
 pub fn create_player() -> Ship {
 

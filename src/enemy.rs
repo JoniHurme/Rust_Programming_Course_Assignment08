@@ -1,7 +1,7 @@
 use crate::ship::Ship;
-use crate::weapons::MachineGun::MachineGun;
-use crate::weapons::PlasmaCannon::PlasmaCannon;
-use crate::weapons::Missiles::Missiles;
+use crate::weapons::machine_gun::MachineGun;
+use crate::weapons::plasma_cannon::PlasmaCannon;
+use crate::weapons::missiles::Missiles;
 
 impl Ship {
 
