@@ -9,7 +9,7 @@ pub struct MachineGun {
 
 impl Weapon for MachineGun {
     fn name(&self) -> &str {
-        return "MachineGun"
+        "MachineGun"
     }
 
     fn ammo_count(&self) -> u32 {
