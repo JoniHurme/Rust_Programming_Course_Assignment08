@@ -48,9 +48,22 @@ pub fn choose_action() -> Action {
 }
 
 pub fn choose_index() -> usize{
-    let input = input_reader();
-    let input_num = input.trim().parse::<usize>().unwrap_or(0);
 
-    input_num
+    // Loop until the input is valid
+    loop {
+
+        let input = input_reader();
+        // Give option<usize> that gets matched. Some is valid and None is not.
+        let input_num = input.trim().parse::<usize>().ok();
+
+        match input_num {
+            Some(valid) => {
+                break valid
+            }
+            None => {
+                println!("Invalid input.");
+            }
+        }
+    }
 }
 
