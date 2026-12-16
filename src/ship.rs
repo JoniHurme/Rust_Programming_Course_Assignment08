@@ -1,5 +1,3 @@
-use crate::weapons::PlasmaCannon::PlasmaCannon;
-use crate::weapons::MachineGun::MachineGun;
 use crate::weapons::{Damage, Weapon};
 
 pub struct Ship {
@@ -19,7 +17,7 @@ pub struct Ship {
     // For example shooting a pistol could cost 1 point and the units has 5. It can shoot the pistol 5 times in one round.
     pub action_points: u32,
     pub action_points_max: u32,
-    
+
     pub is_boss: bool,
 
 }
