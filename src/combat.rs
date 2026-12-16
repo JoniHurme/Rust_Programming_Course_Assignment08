@@ -32,7 +32,7 @@ pub fn enemy_weapon_select(attacker: &Ship, player: &Ship) -> usize {
 
         /*
         iterate over the attacker.weapons vector.
-        Enumerate it and find the max shield damage. Grap the weapon and the index.
+        Enumerate it and find the max shield damage. Grab the weapon and the index.
         Only keep the index.
 
         Match the weapon option to return the index in Some and default to index 0 if None
@@ -85,7 +85,6 @@ pub fn enemy_attack(attacker: &mut Ship, player: &mut Ship) {
 
 pub fn select_weapon(shooter: &Ship) -> usize {
 
-    // ToDo add a check to see if user input is within range. Same for targeting once that is done.
 
     let mut index = 0;
     println!("Available weapons: ");
@@ -93,9 +92,19 @@ pub fn select_weapon(shooter: &Ship) -> usize {
         println!("{} {} | {} ammo left.", index, weapon.name(), weapon.ammo_count());
         index += 1
     });
-    println!("Select your weapon.");
-    choose_index()
 
+    loop {
+
+        println!("Select your weapon.");
+        let &input_range = &shooter.weapons.len();
+        let chosen_one = choose_index();
+
+        if chosen_one < input_range {
+            return chosen_one
+        } else {
+            println!("Invalid value.");
+        }
+    }
 }
 
 pub fn targeting(state: &mut GameState) -> usize {
@@ -106,9 +115,18 @@ pub fn targeting(state: &mut GameState) -> usize {
         println!("{} {} Hull: {} Shields: {}",index, enemy.name, enemy.hull_health, enemy.shields);
         index += 1;
     }
-    choose_index()
 
+    loop {
 
+        let input_range = state.enemies.len();
+        let chosen_one = choose_index();
+
+        if chosen_one < input_range {
+            return chosen_one
+        } else {
+            println!("Invalid value.")
+        }
+    }
 }
 
 pub fn handle_attack(state: &mut GameState) {
