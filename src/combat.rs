@@ -25,8 +25,51 @@ pub fn attack(attacker: &mut Ship, defender: &mut Ship) {
     }
 }
 
+pub fn enemy_weapon_select(attacker: &Ship, player: &Ship) -> usize {
+
+    // If player has shields else they don't
+    if player.shields > 0 {
+
+        /*
+        iterate over the attacker.weapons vector.
+        Enumerate it and find the max shield damage. Grap the weapon and the index.
+        Only keep the index.
+
+        Match the weapon option to return the index in Some and default to index 0 if None
+        */
+        let shield_buster = attacker.weapons.iter().enumerate().max_by_key(|(_,weapon)| weapon.shield_damage()).map(|(index,_) | index);
+
+        match shield_buster {
+            Some(weapon_index) => {
+                weapon_index
+            }
+            None => {
+                0
+            }
+        }
+
+    } else {
+
+        let hull_buster = attacker.weapons.iter().enumerate().max_by_key(|(_,weapon)| weapon.hull_damage()).map(|(index,_) | index);
+
+        match hull_buster {
+            Some(weapon_index) => {
+                weapon_index
+            }
+            None => {
+                0
+            }
+        }
+    }
+}
+
 pub fn enemy_attack(attacker: &mut Ship, player: &mut Ship) {
-    let weapon = attacker.weapons.get_mut(0).unwrap();
+
+
+    let weapon_index = enemy_weapon_select(attacker, player);
+
+    let weapon = &mut attacker.weapons.get_mut(weapon_index).unwrap();
+
     match weapon.fire() {
         Some(damage) => {
             player.take_damage(&damage);
